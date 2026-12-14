@@ -174,7 +174,7 @@ modeButtons.forEach((button,i)=>{
   byId('labModes').append(labButton)
 })
 byId('reset').onclick=resetLab
-document.querySelector('.try').onclick=resetLab
+byId('startPractice').onclick=resetLab
 byId('dictionary').onclick=()=>byId('glossary').showModal()
 document.querySelector('.photo').onclick=()=>{
   const image=document.querySelector('#zoom img')
@@ -186,15 +186,91 @@ document.querySelectorAll('dialog').forEach(dialog=>{
   dialog.querySelector('.close').onclick=()=>dialog.close()
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 })
-const links=[...document.querySelectorAll('nav a')]
+const presets=[
+  {title:'인물',file:'portrait.jpg',mode:'A',setting:'F2.8',iso:'AUTO',tip:'한 사람의 눈에 초점을 맞추세요. 배경과 인물 사이를 넓게 띄우면 얼굴이 더 잘 드러납니다.'},
+  {title:'움직임',file:'sport.jpg',mode:'S',setting:'1/1000초',iso:'AUTO',tip:'밝은 야외에서 달리는 아이를 찍을 때 써 보세요. 조리개 값이 빨갛게 깜박이고 사진이 어두우면 1/500초로 늦춰 보세요.'},
+  {title:'풍경',file:'lake.jpg',mode:'A',setting:'F5.6',iso:'200',tip:'낮에 가까운 나무와 먼 산을 함께 담을 때 쓰세요. 셔터가 느려 손떨림이 보이면 ISO를 AUTO로 바꿔 보세요.'},
+  {title:'야경',file:'night.jpg',mode:'M',setting:'F8 · 2초',iso:'100',tip:'삼각대에 카메라를 올려 두고 시작하세요. 간판이 너무 밝게 찍히면 셔터를 1초로 줄여 보세요.'},
+  {title:'여행',file:'street.jpg',mode:'P',setting:'조리개·셔터 자동',iso:'AUTO',tip:'여행 스냅은 C5-1에, 다른 장면은 C5-2와 C5-3에 모아 두세요. C5 하나로 여러 설정을 꺼낼 수 있습니다.'}
+]
+const presetButtons=[...document.querySelectorAll('#presets button')]
+let currentPreset=0
+function showPreset(index){
+  currentPreset=index
+  const preset=presets[index]
+  const slot=index===4?'C5-1':'C'+(index+1)
+  dial.turn(index+4)
+  byId('wheel').setAttribute('aria-valuenow',index+5)
+  byId('wheel').setAttribute('aria-valuetext',slot+' '+preset.title)
+  presetButtons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+  byId('presetName').textContent=slot+'에 '+preset.title+' 설정 저장하기'
+  byId('presetTip').textContent=preset.tip
+  byId('presetValues').textContent=preset.mode+'　'+preset.setting+'　ISO '+preset.iso
+  byId('presetPhoto').src=preset.file
+  byId('presetPhoto').alt=preset.title+' 촬영 예시'
+  byId('presetPhoto').style.objectPosition=index===0?'50% 35%':'center'
+  const setup=['후면 다이얼로 F2.8','뒷면 원형 휠로 1/1000초','후면 다이얼로 F5.6','후면 다이얼로 F8, 뒷면 원형 휠로 2초','조리개와 셔터 속도는 자동']
+  byId('prepare').textContent='사진 모드에서 상단 다이얼을 '+preset.mode+'로, 렌즈 조리개 링을 A로 맞추세요. '+setup[index]+', ISO는 '+preset.iso+'로 설정하세요.'
+  byId('savePreset').textContent=slot+'을 선택하고 MENU/SET을 누르세요. 확인 화면에서 DISP.로 이름을 바꿀 수 있습니다. 기존 값이 있다면 덮어쓸 번호를 확인하고 저장하세요.'
+  byId('recallPreset').textContent=index===4?'상단 다이얼을 C5로 돌리고 MENU/SET → ▲▼ → C5-1 → MENU/SET 순서로 불러오세요.':'다음 촬영 때 상단 다이얼을 '+slot+'에 맞추면 저장한 설정이 바로 적용됩니다.'
+}
+presetButtons.forEach((button,index)=>button.onclick=()=>showPreset(index))
+
+const positions=[...document.querySelectorAll('#positions button')]
+const functions=[...document.querySelectorAll('.switchTypes button')]
+const switchExamples=[
+  {options:['4:3','3:2','16:9','1:1'],ratios:[4/3,3/2,16/9,1]},
+  {options:['24mm','28mm','50mm','75mm'],zoom:[1,28/24,50/24,75/24]}
+]
+let switchType=0
+let position=0
+function updateSwitch(){
+  const example=switchExamples[switchType]
+  const ratio=example.ratios?.[position]??1.5
+  const crop=byId('crop')
+  crop.style.width=Math.min(100,ratio*100/1.5)+'%'
+  crop.style.aspectRatio=ratio
+  crop.querySelector('img').style.transform='scale('+(example.zoom?.[position]??1)+')'
+  positions.forEach((button,i)=>button.setAttribute('aria-pressed',position===i))
+  functions.forEach((button,i)=>button.setAttribute('aria-pressed',switchType===i))
+  byId('switchValue').textContent=(position?'위치 '+position:'● 메뉴 설정')+'　'+example.options[position]
+  byId('mapping').textContent=example.options.slice(1).map((value,i)=>(i+1)+'번 '+value).join('　·　')
+}
+positions.forEach((button,i)=>button.onclick=()=>{position=i;updateSwitch()})
+functions.forEach((button,i)=>button.onclick=()=>{switchType=i;updateSwitch()})
+updateSwitch()
+
+let links=[]
+const advancedLinks=['#custom','#fn-switch','#shortcuts']
+function chooseDial(index){
+  const custom=index>=4
+  if(custom) currentPreset=index-4
+  else active=index
+  if(custom!==advancedLinks.includes(location.hash)){
+    location.hash=custom?'custom':'guide'
+  }else if(custom)showPreset(currentPreset)
+  else selectMode(active)
+}
+function showChapter(){
+  const custom=advancedLinks.includes(location.hash)
+  byId('advanced').hidden=byId('customIntro').hidden=byId('customNav').hidden=!custom
+  byId('basicContent').hidden=byId('basicIntro').hidden=byId('basicNav').hidden=custom
+  links=[...document.querySelectorAll('nav:not([hidden]) a:not(.chapter)')]
+  document.title=custom?'LUMIX L10 커스텀 설정 — FOCAL Journal':'LUMIX L10 촬영 모드 가이드 — FOCAL Journal'
+  if(custom)showPreset(currentPreset)
+  else if(!values.length||byId('wheel').getAttribute('aria-valuenow')>4)selectMode(active)
+  const target=byId(location.hash.slice(1))??byId('guide')
+  target.scrollIntoView({behavior:'instant'})
+  updateNavigation()
+}
 function updateNavigation(){
   let index=0
   links.forEach((link,i)=>{
-    if(document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.4)index=i
+    if(i>0 && document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.4)index=i
   })
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)index=links.length-1
   links.forEach((link,i)=>link.classList.toggle('current',i===index))
 }
 addEventListener('scroll',updateNavigation,{passive:true})
-selectMode(0)
-updateNavigation()
+addEventListener('hashchange',showChapter)
+showChapter()

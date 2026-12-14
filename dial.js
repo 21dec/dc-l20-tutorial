@@ -244,7 +244,7 @@ const dial = (() => {
   function turn(index) {
     selected=index
     cancelAnimationFrame(frame)
-    const target=-index*step
+    const target=rotation+normalize(-index*step-rotation)
     function draw() {
       rotation+=(target-rotation)*.2
       if(Math.abs(target-rotation)<.001 || matchMedia('(prefers-reduced-motion: reduce)').matches) rotation=target
@@ -279,15 +279,17 @@ const dial = (() => {
     let index=Math.round(-rotation/step)
     if(Math.hypot(p.x-origin.x,p.y-origin.y)<7) {
       index=Math.round(normalize(p.a-angle-rotation)/step)
-      if(index<0||index>3||Math.hypot(p.x,p.y)<96) index=selected+1
+      if(Math.hypot(p.x,p.y)<96) index=(selected+1)%9
     }
     origin=null
-    selectMode((index%4+4)%4)
+    index=(index%10+10)%10
+    if(index===9) index=selected===0?8:0
+    chooseDial(index)
   }
   canvas.onpointercancel=()=>{origin=null;turn(selected)}
   canvas.onkeydown=e=>{
     const delta={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]
-    if(delta){e.preventDefault();selectMode((selected+delta+4)%4)}
+    if(delta){e.preventDefault();chooseDial((selected+delta+9)%9)}
   }
   return {turn}
 })()

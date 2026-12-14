@@ -13,19 +13,20 @@
 <header>
   <div class="wrap bar">
     <a href="#guide" class="brand" aria-label="포컬 저널 홈"><span class="iris"></span>FOCAL<small>JOURNAL</small></a>
-    <nav aria-label="본문"><a href="#guide" class="current">모드 가이드</a><a href="#controls">버튼 위치</a><a href="#basics">노출의 3요소</a><a href="#practice">촬영 실습</a></nav>
+    <nav aria-label="기초편" id="basicNav"><a href="#guide" class="current">모드 가이드</a><a href="#controls">버튼 위치</a><a href="#basics">노출의 3요소</a><a href="#practice">촬영 실습</a><a href="#custom" class="chapter">심화편</a></nav>
+    <nav aria-label="심화편" id="customNav" hidden><a href="#guide" class="chapter">← 기초편</a><a href="#custom">C1–C5</a><a href="#fn-switch">Fn 스위치</a><a href="#shortcuts">추가 설정</a></nav>
     <button id="dictionary"><span class="book"></span>용어 사전</button>
   </div>
 </header>
 <main>
 <section id="guide">
-  <div class="wrap hero">
+  <div class="wrap hero" id="custom">
     <div class="equipment">
       <canvas id="body" aria-hidden="true" width="1710" height="1100"></canvas>
-      <canvas id="wheel" tabindex="0" role="slider" aria-label="촬영 모드 다이얼" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="P 프로그램 자동"></canvas>
+      <canvas id="wheel" tabindex="0" role="slider" aria-label="촬영 모드 다이얼" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" aria-valuetext="P 프로그램 자동"></canvas>
       <div class="hint"><span>⟷</span> 드래그하여 다이얼 회전</div>
     </div>
-    <div class="intro">
+    <div class="intro" id="basicIntro">
       <div class="kicker">PANASONIC　/　DC-L10</div>
       <h1>LUMIX L10<span>.</span></h1>
       <p>P·A·S·M 중 하나를 선택해 보세요.<br>사진 모드에서 어느 버튼을 누르고 어디를 돌릴지 알려 드립니다.</p>
@@ -35,9 +36,24 @@
         <button aria-pressed="false"><b>S</b>셔터 우선</button>
         <button aria-pressed="false"><b>M</b>수동</button>
       </div>
+      <a class="chapterLink" href="#custom">심화편　C1–C5와 렌즈 Fn 스위치　→</a>
+    </div>
+    <div class="intro" id="customIntro" hidden>
+      <div class="kicker">LUMIX DC-L10　/　심화편</div>
+      <h1>커스텀 설정<span>.</span></h1>
+      <p>C1~C5에 자주 쓰는 촬영 설정을 저장해 보세요.<br>번호를 누르면 장면별 추천 설정과 저장 순서가 바뀝니다.</p>
+      <div id="presets" role="group" aria-label="사용자 모드 예시">
+        <button><b>C1</b>인물</button>
+        <button><b>C2</b>움직임</button>
+        <button><b>C3</b>풍경</button>
+        <button><b>C4</b>야경</button>
+        <button><b>C5</b>여행</button>
+      </div>
+      <a class="chapterLink" href="#fn-switch">렌즈 위 ● · 1 · 2 · 3 사용법　↓</a>
     </div>
   </div>
 </section>
+<div id="basicContent">
 <article class="wrap lesson" aria-live="polite">
   <div class="explain">
     <div class="tag"><b id="letter">P</b><span id="english"></span></div>
@@ -50,7 +66,7 @@
     <button class="photo" aria-label="촬영 예시 확대"><img id="shot" alt=""><span class="enlarge"></span><span id="exif"></span></button>
     <div class="caption"><span>촬영 예시</span><strong id="scene"></strong></div>
     <p id="advice"></p>
-    <a class="try" href="#practice">이 설정으로 실습하기 <span>↘</span></a>
+    <a class="try" id="startPractice" href="#practice">이 설정으로 실습하기 <span>↘</span></a>
   </div>
 </article>
 <section id="controls" class="wrap">
@@ -97,6 +113,112 @@
   </div>
   <p class="note">예시 수치는 학습용 설정입니다. 실제 촬영에서는 빛과 렌즈에 따라 값이 달라집니다. 연습용 슬라이더에는 대표적인 값만 표시합니다.</p>
 </section>
+</div>
+<div id="advanced" hidden>
+  <article class="wrap lesson customLesson">
+    <div aria-live="polite">
+      <div class="kicker">CUSTOM MODE</div>
+      <h2 id="presetName"></h2>
+      <p id="presetTip"></p>
+      <ol>
+        <li id="prepare"></li>
+        <li>MENU/SET → 설정(렌치) → 설정 → 사용자 모드로 저장(사진)을 선택하세요.</li>
+        <li id="savePreset"></li>
+        <li id="recallPreset"></li>
+      </ol>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0118.html">파나소닉 사용 설명서 · 사용자 모드 ↗</a>
+    </div>
+    <div>
+      <figure class="sample">
+        <img id="presetPhoto" alt="">
+        <figcaption id="presetValues"></figcaption>
+      </figure>
+      <div class="dialDetail">
+        <img src="image_mode-dial-c1-c3.png" alt="카메라 상단의 기준점에 C1을 맞춘 모습">
+        <p>구입 시 모든 C 번호에는 P 모드의 기본 설정이 들어 있습니다. 이 페이지의 예시는 카메라에서 직접 등록해야 합니다.</p>
+      </div>
+    </div>
+  </article>
+  <div class="wrap tips">
+    <details><summary>C5에 여러 세트를 저장하고 선택하는 법</summary>
+      <p>MENU/SET → 설정 → 설정 → 사용자 모드 설정 → 사용자 모드 수의 제한에서 C5의 저장 칸을 기본 3개에서 최대 10개까지 늘릴 수 있습니다. 저장할 때 C5-1, C5-2처럼 원하는 칸을 고르세요.</p>
+      <p>다이얼을 C5로 돌리면 마지막에 쓴 세트가 열립니다. MENU/SET을 누르고 ▲▼로 다른 세트를 고른 다음 MENU/SET으로 확정하세요.</p>
+    </details>
+    <details><summary>촬영 중에 바꾼 값이 다시 돌아오는 이유</summary>
+      <p>C 모드에서 바꾼 값은 임시로 적용됩니다. 계속 쓰려면 [사용자 모드로 저장(사진)]에서 같은 번호에 덮어쓰세요. 원래 설정도 보관하려면 다른 번호를 고르세요.</p>
+      <p>[사용자 모드 설정] → [사용자 다시 불러오는 방법]에서 촬영 모드 변경, 슬립 해제, 전원 켜기 중 언제 저장한 값으로 돌아갈지 정할 수 있습니다. 이름은 [제목 편집]에서 바꿉니다.</p>
+    </details>
+    <details><summary>사진과 동영상에 같은 C1을 써도 될까요?</summary>
+      <p>사진·비디오·S&amp;Q는 같은 번호에도 각각 저장됩니다. 사진 C1에는 인물을, 비디오 C1에는 인터뷰를 저장해 보세요. 먼저 사진/비디오/S&amp;Q 스위치를 원하는 위치로 옮긴 후 등록합니다. iA 모드는 저장할 수 없습니다.</p>
+    </details>
+  </div>
+  <section id="fn-switch">
+    <div class="wrap">
+      <div class="kicker">LENS FN SWITCH</div>
+      <h2>렌즈 위의 ● · 1 · 2 · 3</h2>
+      <div class="switchGuide">
+        <div>
+          <p>렌즈 위의 작은 레버는 <strong>Fn 스위치</strong>입니다. 한 가지 기능을 고르고 1·2·3에 서로 다른 값을 넣습니다. ●로 옮기면 메뉴에서 정한 값을 따릅니다.</p>
+          <img class="switchDiagram" src="parts_fn-switch-location.png" alt="렌즈 위쪽, 본체와 가까운 곳의 Fn 레버를 좌우로 미는 모습">
+          <h3>내 카메라에서 설정하기</h3>
+          <ol>
+            <li>MENU/SET → 사용자 → 작동 → Fn 스위치 설정을 엽니다.</li>
+            <li>[할당할 기능 선택]에서 원하는 기능을 고르세요. 출고 시에는 [화면비율]입니다.</li>
+            <li>[1에 대한 설정값]부터 [3에 대한 설정값]까지 하나씩 지정합니다. 촬영 화면으로 돌아와 레버를 좌우로 밀어 보세요.</li>
+          </ol>
+          <p class="note">사진 스타일, 실시간 LUT, 피사체 감지도 선택할 수 있습니다. 실시간 LUT에는 LUT 라이브러리에 등록한 파일을 사용합니다.</p>
+          <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0115.html">파나소닉 사용 설명서 · Fn 스위치 ↗</a>
+        </div>
+        <div class="switchLab">
+          <h3>스위치로 구도 바꿔 보기</h3>
+          <div class="switchTypes" role="group" aria-label="Fn 스위치 기능 예시">
+            <button aria-pressed="true">화면비율</button><button aria-pressed="false">단계 줌</button>
+          </div>
+          <div class="viewfinder"><div id="crop"><img src="street.jpg" alt="탑을 중심으로 본 골목 풍경"></div></div>
+          <div id="positions" role="group" aria-label="Fn 스위치 위치">
+            <button aria-label="● 메뉴 설정">●</button><button>1</button><button>2</button><button>3</button>
+          </div>
+          <p id="switchValue" aria-live="polite"></p>
+          <p id="mapping"></p>
+          <p class="note">연습용으로 배정한 값입니다. 단계 줌은 사진의 중앙을 확대해 화각 차이를 보여 줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="shortcuts" class="wrap tips">
+    <div class="kicker">PERSONAL CONTROLS</div>
+    <h2>손에 맞게 바꾸는 설정</h2>
+    <details open><summary>Fn 버튼 한 번으로 촬영 설정 저장하기</summary>
+      <p>MENU/SET → 사용자 → 작동 → Fn 버튼설정 → 사진 모드의 설정에서 버튼을 고르고 [사용자 모드로 저장]을 지정하세요. 촬영 대기 중 그 버튼을 누르면 바로 저장할 번호를 고를 수 있습니다.</p>
+      <p>지원하는 Fn 버튼은 약 2초간 길게 눌러 기능 선택 화면을 열 수도 있습니다. 사진·비디오·재생마다 다른 기능을 배정할 수 있습니다.</p>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0114.html">Fn 버튼 설명서 ↗</a>
+    </details>
+    <details><summary>렌즈의 컨트롤 링으로 밝기 조절하기</summary>
+      <p>렌즈의 숫자가 적힌 조리개 링 옆에는 넓은 컨트롤 링이 있습니다. MENU/SET → 사용자 → 렌즈 / 기타 → AF 중 컨트롤 링 설정에서 기본값 [줌]을 [노출보정]으로 바꿔 보세요.</p>
+      <p>자동 초점(AF)으로 역광 인물을 찍을 때 이 링을 돌려 얼굴을 밝게 만들 수 있습니다. 다시 줌으로 쓰려면 같은 메뉴에서 [줌]을 고르세요.</p>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0119.html">사용자 메뉴 설명서 ↗</a>
+    </details>
+    <details><summary>다이얼 두 개로 ISO와 화이트 밸런스 빠르게 바꾸기</summary>
+      <p>MENU/SET → 사용자 → 작동 → 다이얼 설정 → 다이얼작동스위치설정에서 후면 다이얼에 화이트 밸런스, 컨트롤 다이얼에 ISO감도를 지정하세요.</p>
+      <p>[Fn 버튼설정]에서 버튼 하나에 [다이얼 작동 스위치]를 배정하세요. 촬영 중 이 버튼을 누르고 안내가 보일 때 다이얼을 돌린 뒤 반셔터로 확정합니다.</p>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0116.html">다이얼 작동 스위치 설명서 ↗</a>
+    </details>
+    <details><summary>Q 버튼으로 자주 쓰는 기능 12개 모아 보기</summary>
+      <p>MENU/SET → 사용자 → 작동 → Q.MENU 설정 → 항목 사용자 정의 (사진 모드)에서 1~12번 중 위치를 고르세요. MENU/SET을 누르고 기능을 선택한 뒤 다시 MENU/SET을 누릅니다.</p>
+      <p>첫 줄에 ISO감도, 화이트 밸런스, 사진 스타일, 화면비율을 모아 보세요. 촬영할 때 Q 버튼으로 바로 열 수 있습니다.</p>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0117.html">퀵 메뉴 설명서 ↗</a>
+    </details>
+    <details><summary>마이메뉴를 첫 화면으로 열기</summary>
+      <p>MENU/SET → 마이메뉴 → 마이메뉴 편집 → 추가에서 자주 쓰는 메뉴를 고릅니다. 최대 23개까지 등록할 수 있습니다. [마이메뉴에서 표시]를 ON으로 바꾸면 MENU/SET을 누를 때 이 목록부터 열립니다.</p>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0121.html">마이메뉴 설명서 ↗</a>
+    </details>
+    <details><summary>설정 전체를 바꾸기 전에 SD 카드에 백업하기</summary>
+      <p>MENU/SET → 설정 → 설정 → 카메라 설정을 저장/복원 → 저장 → 새 파일을 선택하세요. [파일 이름 변경]에서 영문 대문자와 숫자로 최대 8자까지 이름을 붙일 수 있습니다.</p>
+      <p>한 카드에 최대 10개를 보관할 수 있습니다. [로드]는 같은 모델에 저장한 설정을 불러와 적용합니다. 일부 항목은 백업에서 제외됩니다.</p>
+      <a class="source" href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0120.html">설정 저장·복원 설명서 ↗</a>
+    </details>
+  </section>
+</div>
 </main>
 <footer><div class="wrap"><b>FOCAL JOURNAL</b><div><a href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0060.html" target="_blank" rel="noopener">파나소닉 DC-L10 공식 설명서 ↗</a></div><a href="#guide">맨 위로 ↑</a></div></footer>
 <dialog id="glossary"><button class="close" aria-label="닫기">×</button><h2>용어 사전</h2><dl>
