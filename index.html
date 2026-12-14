@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIX L10 촬영 모드 가이드 — FOCAL Journal</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="three.min.js"></script>
+<script defer src="dial.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="#guide" class="brand" aria-label="포컬 저널 홈"><span class="iris"></span>FOCAL<small>JOURNAL</small></a>
+    <nav aria-label="본문"><a href="#guide" class="current">모드 가이드</a><a href="#controls">버튼 위치</a><a href="#basics">노출의 3요소</a><a href="#practice">촬영 실습</a></nav>
+    <button id="dictionary"><span class="book"></span>용어 사전</button>
+  </div>
+</header>
+<main>
+<section id="guide">
+  <div class="wrap hero">
+    <div class="equipment">
+      <canvas id="body" aria-hidden="true" width="1710" height="1100"></canvas>
+      <canvas id="wheel" tabindex="0" role="slider" aria-label="촬영 모드 다이얼" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="P 프로그램 자동"></canvas>
+      <div class="hint"><span>⟷</span> 드래그하여 다이얼 회전</div>
+    </div>
+    <div class="intro">
+      <div class="kicker">PANASONIC　/　DC-L10</div>
+      <h1>LUMIX L10<span>.</span></h1>
+      <p>P·A·S·M 중 하나를 선택해 보세요.<br>사진 모드에서 어느 버튼을 누르고 어디를 돌릴지 알려 드립니다.</p>
+      <div id="modes" role="group" aria-label="모드 선택">
+        <button aria-pressed="true"><b>P</b>프로그램</button>
+        <button aria-pressed="false"><b>A</b>조리개 우선</button>
+        <button aria-pressed="false"><b>S</b>셔터 우선</button>
+        <button aria-pressed="false"><b>M</b>수동</button>
+      </div>
+    </div>
+  </div>
+</section>
+<article class="wrap lesson" aria-live="polite">
+  <div class="explain">
+    <div class="tag"><b id="letter">P</b><span id="english"></span></div>
+    <h2 id="modeTitle"></h2><p id="principle"></p>
+    <div id="settings"></div>
+    <h3>조작 순서</h3><ol id="steps"></ol>
+    <a class="try" href="#controls">조리개 링과 다이얼 위치 보기 ↓</a>
+  </div>
+  <div class="example">
+    <button class="photo" aria-label="촬영 예시 확대"><img id="shot" alt=""><span class="enlarge"></span><span id="exif"></span></button>
+    <div class="caption"><span>촬영 예시</span><strong id="scene"></strong></div>
+    <p id="advice"></p>
+    <a class="try" href="#practice">이 설정으로 실습하기 <span>↘</span></a>
+  </div>
+</article>
+<section id="controls" class="wrap">
+  <div class="kicker">DC-L10 CONTROLS</div>
+  <h2>어디를 돌릴까요?</h2>
+  <p>상단 모드 다이얼의 A는 조리개 우선 모드입니다. 렌즈 조리개 링의 A는 본체에서 조리개를 정하는 위치입니다.</p>
+  <div class="parts">
+    <figure><img src="image_manual_exposure_setting.png" alt="렌즈에서 A와 숫자가 적힌 조리개 링"><figcaption><h3>렌즈 조리개 링</h3>A·M 모드에서 렌즈의 숫자를 기준선에 맞추세요. 예를 들어 5.6에 맞추면 F5.6입니다.</figcaption></figure>
+    <figure><img src="image_rear-control-dial.png" alt="오른쪽 위 후면 다이얼과 MENU/SET 주위 컨트롤 다이얼"><figcaption><h3>후면 다이얼</h3>오른쪽 맨 위의 작은 톱니바퀴입니다. 렌즈 링이 A일 때 A·M 모드에서 F값을 바꿉니다.</figcaption></figure>
+    <figure><img src="image_control-dial2.png" alt="MENU/SET을 둘러싼 원형 휠"><figcaption><h3>컨트롤 다이얼</h3>MENU/SET 버튼 바깥의 원형 휠입니다. S·M 모드에서는 이 휠을 돌려 셔터 속도를 정하세요.</figcaption></figure>
+    <figure><img src="image_button-iso.png" alt="컨트롤 다이얼의 12시 방향 ISO 버튼"><figcaption><h3>ISO 버튼</h3>원형 휠의 위쪽을 한 번 누르세요. 휠을 돌려 AUTO 또는 숫자를 고른 뒤 셔터를 반쯤 누르면 확정됩니다.</figcaption></figure>
+  </div>
+  <p class="note">그림 출처　Panasonic DC-L10 한국어 사용 설명서　<a href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0065.html">수동 노출 ↗</a>　<a href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0070.html">ISO 감도 ↗</a></p>
+</section>
+<section id="basics">
+  <div class="wrap">
+    <div class="kicker">EXPOSURE TRIANGLE</div>
+    <h2>노출의 3요소</h2>
+    <p>조리개와 셔터 속도는 센서에 닿는 빛의 양을 결정하고, ISO는 그 빛을 얼마나 밝게 표현할지 정합니다.</p>
+    <div class="concepts">
+      <div><i class="iris"></i><h3>조리개 <small>Aperture</small></h3><p>렌즈 안에서 빛이 통과하는 구멍입니다. F값이 작을수록 더 열려 빛이 많이 들어오고, 초점이 맞아 보이는 앞뒤 범위가 좁아집니다.</p><b>F2.8 배경 흐림　→　F8 넓게 선명</b></div>
+      <div><i class="clock"></i><h3>셔터 속도 <small>Shutter speed</small></h3><p>빛을 받아들이는 시간입니다. 1/1000초는 1/125초보다 8배 짧아 움직임이 선명하게 멈추고, 들어오는 빛은 1/8로 줄어듭니다.</p><b>1/30초 움직임 표현　→　1/1000초 정지</b></div>
+      <div><i class="iso">ISO</i><h3>감도 <small>ISO</small></h3><p>같은 조리개와 셔터 속도에서 ISO를 두 배로 높이면 사진이 한 단계 밝아집니다. 어두운 곳에서 ISO를 높이면 노이즈가 잘 보일 수 있습니다.</p><b>ISO 100 맑은 낮　→　ISO 3200 실내</b></div>
+    </div>
+  </div>
+</section>
+<section id="practice" class="wrap">
+  <div class="kicker">EXPOSURE LAB</div>
+  <h2>촬영 실습</h2>
+  <p>ISO를 숫자로 고정하고 모드별 설정을 바꿔 보세요. 밝기와 배경 흐림, 움직임, 노이즈를 단순화해 보여 주는 연습용 화면입니다.</p>
+  <div class="lab">
+    <div class="preview">
+      <img alt=""><img alt="">
+      <canvas id="movement" width="936" height="600" aria-hidden="true"></canvas>
+      <canvas id="noise" width="560" height="360" aria-hidden="true"></canvas>
+      <div id="meter"></div>
+    </div>
+    <div class="panel">
+      <div class="panelhead"><div id="labModes" role="group" aria-label="실습 모드"></div><button id="reset">↺ 초기화</button></div>
+      <p id="task"></p>
+      <div id="ranges"></div>
+      <p id="result" role="status"></p>
+    </div>
+  </div>
+  <p class="note">예시 수치는 학습용 설정입니다. 실제 촬영에서는 빛과 렌즈에 따라 값이 달라집니다. 연습용 슬라이더에는 대표적인 값만 표시합니다.</p>
+</section>
+</main>
+<footer><div class="wrap"><b>FOCAL JOURNAL</b><div><a href="https://eww.pavc.panasonic.co.jp/dscoi/DC-L10/html/DC-L10_DVQP3512_kor/0060.html" target="_blank" rel="noopener">파나소닉 DC-L10 공식 설명서 ↗</a></div><a href="#guide">맨 위로 ↑</a></div></footer>
+<dialog id="glossary"><button class="close" aria-label="닫기">×</button><h2>용어 사전</h2><dl>
+<dt>반셔터</dt><dd>셔터 버튼을 절반만 누르는 동작입니다. 기본 설정에서는 초점과 밝기를 확인하고 끝까지 누르면 촬영됩니다.</dd>
+<dt>후면 다이얼과 컨트롤 다이얼</dt><dd>상단 오른쪽의 톱니바퀴가 후면 다이얼이고, 뒷면 MENU/SET을 감싼 휠이 컨트롤 다이얼입니다.</dd>
+<dt>피사계 심도</dt><dd>초점이 맞은 지점 앞뒤로 선명하게 보이는 범위입니다. 심도가 얕으면 배경이 많이 흐려집니다.</dd>
+<dt>노출계</dt><dd>카메라가 계산한 표준 밝기와 현재 설정의 차이를 보여 줍니다. 0은 기준값이고 −는 어둡게, +는 밝게 찍힌다는 뜻입니다.</dd>
+<dt>스톱과 노출 보정(±)</dt><dd>밝기가 두 배 또는 절반으로 바뀌는 한 단계를 1스톱이라고 합니다. 자동 노출에서 얼굴이 어둡게 찍혔다면 +0.7 EV 정도로 보정해 보세요.</dd>
+<dt>자동 ISO</dt><dd>카메라가 주변 빛에 맞춰 ISO를 바꿉니다. DC-L10에서는 M 모드에서도 조리개와 셔터 속도를 유지하며 밝기를 자동으로 맞출 수 있습니다.</dd>
+</dl></dialog>
+<dialog id="zoom"><button class="close" aria-label="닫기">×</button><img alt=""></dialog>
+</body></html>
